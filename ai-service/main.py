@@ -1,9 +1,11 @@
-from fastapi import FastAPI, UploadFile, File, HTTPException
+from fastapi import FastAPI, UploadFile, File, HTTPException, Header, Depends
 from pydantic import BaseModel
 from model import calculate_match
 from resume_parser import extract_resume_text
 from typing import List
 import traceback
+import os
+import secrets
 
 app = FastAPI(
     title="HireHub AI Service",
@@ -11,7 +13,28 @@ app = FastAPI(
     version="3.0.0"
 )
 
+# AI SERVICE AUTHENTICATION
 
+AI_SERVICE_KEY = os.getenv("AI_SERVICE_KEY", "")
+
+
+def verify_service_key(
+    x_api_key: str = Header(default="")
+):
+    if not AI_SERVICE_KEY:
+        raise HTTPException(
+            status_code=503,
+            detail="AI service authentication is not configured"
+        )
+
+    if not secrets.compare_digest(
+        x_api_key.encode("utf-8"),
+        AI_SERVICE_KEY.encode("utf-8")
+    ):
+        raise HTTPException(
+            status_code=401,
+            detail="Unauthorized AI service access"
+        )
 # ==========================================
 # REQUEST MODELS
 # ==========================================
@@ -233,7 +256,7 @@ def health():
 # INDIVIDUAL JOB MATCHING
 # ==========================================
 
-@app.post("/match")
+@app.post("/match", dependencies=[Depends(verify_service_key)])
 def match_skills(request: MatchRequest):
 
     return calculate_match(
@@ -246,7 +269,7 @@ def match_skills(request: MatchRequest):
 # AI JOB RECOMMENDATIONS
 # ==========================================
 
-@app.post("/recommend")
+@app.post("/recommend", dependencies=[Depends(verify_service_key)])
 def recommend_jobs(request: RecommendationRequest):
 
     if not request.candidate_skills.strip():
@@ -347,7 +370,7 @@ def recommend_jobs(request: RecommendationRequest):
 # ADVANCED SKILL GAP ANALYSIS
 # ==========================================
 
-@app.post("/skill-gap")
+@app.post("/skill-gap", dependencies=[Depends(verify_service_key)])
 def analyze_skill_gap(request: SkillGapRequest):
 
     if not request.required_skills.strip():
@@ -487,7 +510,7 @@ def analyze_skill_gap(request: SkillGapRequest):
 # PDF RESUME ANALYSIS
 # ==========================================
 
-@app.post("/resume")
+@app.post("/resume", dependencies=[Depends(verify_service_key)])
 async def analyze_resume(
     file: UploadFile = File(...)
 ):
