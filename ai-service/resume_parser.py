@@ -1,10 +1,11 @@
-import pymupdf
+﻿import pymupdf
+import os
 from pathlib import Path
 
 # Tesseract OCR language data location
 
 TESSDATA_PATH = Path(
-    r"C:\Program Files\Tesseract-OCR\tessdata"
+    r"C:\Program Files\Tesseract-OCR\tessdata" if os.name == "nt" else "/usr/share/tesseract-ocr/5/tessdata"
 )
 
 
