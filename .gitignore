@@ -1,0 +1,60 @@
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.jks
+application-local.properties
+application-secret.properties
+
+# React frontend
+node_modules/
+dist/
+build/
+.vite/
+
+# Java Spring Boot
+target/
+*.class
+
+# Python AI service
+venv/
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.cache/
+
+# AI model cache
+.cache/huggingface/
+huggingface_cache/
+
+# Uploaded resumes and personal data
+uploads/
+resumes/
+*.pdf
+
+# Database backups
+*.dump
+*.backup
+
+# Logs
+*.log
+logs/
+
+# IDE configuration
+.vscode/
+.idea/
+*.iml
+
+# Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Temporary files
+*.tmp
+*.bak
