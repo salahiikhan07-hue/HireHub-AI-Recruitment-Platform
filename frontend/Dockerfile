@@ -16,7 +16,7 @@ RUN npm run build
 FROM nginx:alpine
 
 ENV BACKEND_URL=http://backend:8080
-
+ENV NGINX_ENTRYPOINT_LOCAL_RESOLVERS=1
 COPY --from=build /app/dist /usr/share/nginx/html
 
 COPY nginx.conf /etc/nginx/templates/default.conf.template
