@@ -14,13 +14,14 @@
     import org.springframework.http.client.SimpleClientHttpRequestFactory;
 
         @RestController
-        @RequestMapping("/api")
+            @RequestMapping("/api")
     @CrossOrigin(origins = {
-    "http://localhost:5173",
-    "http://127.0.0.1:5173",
-    "http://localhost:3000",
-    "http://127.0.0.1:3000"
-})
+        "http://localhost:5173",
+        "http://127.0.0.1:5173",
+        "http://localhost:3000",
+        "http://127.0.0.1:3000",
+        "https://respectful-reprieve-production.up.railway.app"
+    })
     public class PortalController {
 
         private final JdbcTemplate db;
